@@ -32,6 +32,12 @@ p, dd { line-height: 1.6; }
 .note, footer p { color: var(--muted); font-size: .9rem; }
 .example { align-self: stretch; padding: 1.35rem; background: var(--example); border: 1px solid var(--line); border-radius: .65rem; }
 .example h2 { margin-top: 0; }
+.evidence-example { display: block; }
+.evidence-example dt { margin-top: .9rem; }
+.evidence-example dd { margin: .25rem 0 0; }
+.example blockquote { margin: 0; padding-inline-start: .9rem; border-inline-start: 3px solid var(--signal); }
+.example blockquote p { margin: 0; }
+
 .example h2::after { content: ""; display: block; margin-top: .65rem; width: 2.75rem; height: 3px; background: var(--signal); transform-origin: left center; }
 dt { font-size: .875rem; font-weight: 700; margin-top: 1rem; }
 dd { margin: .2rem 0 0; }
