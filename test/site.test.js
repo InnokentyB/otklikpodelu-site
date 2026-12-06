@@ -31,7 +31,7 @@ test('zero npm dependencies and valid VibeHosting container contract', async () 
 
   const dockerfile = await readFile(new URL('../Dockerfile', import.meta.url), 'utf8');
   assert.match(dockerfile, /^EXPOSE 8080$/m);
-  assert.match(dockerfile, /^USER node$/m);
+  assert.match(dockerfile, /^USER 1000:1000$/m);
   assert.match(dockerfile, /^FROM node:24-alpine@sha256:[a-f0-9]{64}$/m);
 
   const workflow = await readFile(new URL('../.github/workflows/publish-image.yml', import.meta.url), 'utf8');

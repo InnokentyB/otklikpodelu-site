@@ -8,6 +8,6 @@ COPY --chown=node:node package.json server.mjs ./
 COPY --chown=node:node public ./public
 COPY --chown=node:node docs ./docs
 
-USER node
+USER 1000:1000
 EXPOSE 8080
 CMD ["node", "server.mjs"]
