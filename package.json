@@ -1,0 +1,14 @@
+{
+  "name": "otklikpodelu-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public Russian website and career guides for Otklik po delu (hosted on VibeHosting).",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

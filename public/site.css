@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  --canvas: #ffffff;
+  --ink: #07393b;
+  --muted: #4f6c6b;
+  --line: #b7d0cb;
+  --example: #dcefea;
+  --action: #0e5758;
+  --action-hover: #07393b;
+  --signal: #d42a1c;
+  color: var(--ink);
+  background: var(--canvas);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main, footer { margin-inline: auto; width: min(1120px, calc(100% - 40px)); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
+.site-brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; text-decoration: none; }
+.site-mark { position: relative; flex: none; width: 1.65rem; height: 1.85rem; border: 2px solid currentColor; border-radius: .22rem; }
+.site-mark::after { content: ""; position: absolute; inset: .35rem auto auto .38rem; width: .87rem; height: .45rem; border: solid var(--signal); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; }
+header nav a:first-child { font-weight: 400; text-decoration: underline; }
+a { color: var(--action); text-underline-offset: 0.2em; }
+:is(a, summary):focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
+h1 { font-size: clamp(2.35rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: 0; }
+h2 { font-size: 1.35rem; line-height: 1.25; }
+p, dd { line-height: 1.6; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2.5rem, 7vw, 6rem); }
+.button { display: inline-block; text-decoration: none; background: var(--action); color: white; border-radius: .35rem; padding: .85rem 1.1rem; font-weight: 650; }
+.button:hover { background: var(--action-hover); }
+.note, footer p { color: var(--muted); font-size: .9rem; }
+.example { align-self: stretch; padding: 1.35rem; background: var(--example); border: 1px solid var(--line); border-radius: .65rem; }
+.example h2 { margin-top: 0; }
+.example h2::after { content: ""; display: block; margin-top: .65rem; width: 2.75rem; height: 3px; background: var(--signal); transform-origin: left center; }
+dt { font-size: .875rem; font-weight: 700; margin-top: 1rem; }
+dd { margin: .2rem 0 0; }
+.steps { padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); }
+.steps ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 2rem; padding-left: 1.25rem; }
+.steps p { margin-block: .25rem 0; }
+.entry-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem 1.75rem; }
+.entry-paths > div { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: .65rem; }
+.entry-paths h3, .source-guide h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.entry-paths a { display: inline-block; margin-top: .5rem; }
+.source-guide, .questions { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2.75rem; border-top: 1px solid var(--line); padding-block: 1.75rem 2.5rem; }
+.source-guide h2, .questions h2 { margin-top: 0; }
+.source-guide p { margin: .4rem 0 1.2rem; }
+.source-guide p:last-child { margin-bottom: 0; }
+.questions details { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.questions details:first-child { padding-top: 0; }
+.questions summary { cursor: pointer; font-weight: 650; }
+.questions p { margin-block: .75rem 0; }
+footer { border-top: 1px solid var(--line); padding-block: 1rem 2.5rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-brand { animation: brand-arrival 560ms cubic-bezier(.16, 1, .3, 1) both; }
+  .site-brand:focus { animation: none; }
+  .example h2::after { animation: underline-arrival 400ms cubic-bezier(.22, 1, .36, 1) 190ms both; }
+}
+@keyframes brand-arrival {
+  from { transform: translateX(-1.1rem); opacity: .55; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes underline-arrival {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 680px) {
+  .hero, .steps ol, .entry-paths, .source-guide, .questions { grid-template-columns: 1fr; }
+}

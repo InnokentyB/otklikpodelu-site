@@ -1,0 +1,14 @@
+version: 1
+kind: stateless-http
+source:
+  repository: https://github.com/InnokentyB/otklikpodelu-site
+  ref: main
+build:
+  dockerfile: Dockerfile
+http:
+  port: 8080
+  healthPath: /health
+resources:
+  cpuMillicores: 250
+  memoryMb: 256
+env: []
