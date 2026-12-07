@@ -2,7 +2,7 @@ name: Publish immutable OtklikPoDelu site image
 
 on:
   push:
-    branches: [main, 'codex/ru-faq-example']
+    branches: [main, 'codex/ru-contact-address']
   workflow_dispatch:
 
 permissions:
