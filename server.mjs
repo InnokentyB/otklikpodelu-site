@@ -7,16 +7,34 @@ const SLUG_RE = /^[a-z0-9-]+$/;
 
 const STATIC_ROUTES = new Map([
   ['/', ['public/landing.html', 'text/html; charset=utf-8', 'public, max-age=300']],
+  ['/favicon.svg', ['public/favicon.svg', 'image/svg+xml', 'public, max-age=3600']],
   ['/site.css', ['public/site.css', 'text/css; charset=utf-8', 'public, max-age=3600']],
   ['/guides.css', ['public/guides.css', 'text/css; charset=utf-8', 'public, max-age=3600']],
   ['/robots.txt', ['public/robots.txt', 'text/plain; charset=utf-8', 'public, max-age=3600']],
   ['/sitemap.xml', ['public/sitemap.xml', 'application/xml; charset=utf-8', 'public, max-age=3600']],
-  ['/privacy', ['docs/privacy.txt', 'text/plain; charset=utf-8', 'public, max-age=300']],
-  ['/terms', ['docs/terms.txt', 'text/plain; charset=utf-8', 'public, max-age=300']],
-  ['/ai-consent', ['docs/ai-consent.txt', 'text/plain; charset=utf-8', 'public, max-age=300']],
-  ['/cookies', ['docs/cookies.txt', 'text/plain; charset=utf-8', 'public, max-age=300']],
+  ['/privacy', ['docs/privacy.txt', 'text/html; charset=utf-8', 'public, max-age=300']],
+  ['/terms', ['docs/terms.txt', 'text/html; charset=utf-8', 'public, max-age=300']],
+  ['/ai-consent', ['docs/ai-consent.txt', 'text/html; charset=utf-8', 'public, max-age=300']],
+  ['/cookies', ['docs/cookies.txt', 'text/html; charset=utf-8', 'public, max-age=300']],
   ['/blog/', ['public/blog/index.html', 'text/html; charset=utf-8', 'public, max-age=300']],
 ]);
+
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escape = text => text.replace(/[&<>"']/g, character => entities[character]);
+
+function legalPage(source) {
+  const [title, ...paragraphs] = source.trim().split(/\n\s*\n/);
+  const content = paragraphs.map(paragraph => '<p>' + escape(paragraph)
+    .replaceAll('info@otklikpodelu.ru', '<a href="mailto:info@otklikpodelu.ru">info@otklikpodelu.ru</a>')
+    .replaceAll('\n', '<br>') + '</p>').join('\n');
+  return `<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head>
+<body><a class="skip-link" href="#main">К основному содержимому</a>
+<header><a href="/" class="site-brand"><span class="site-mark" aria-hidden="true"></span>Отклик по делу</a></header>
+<main id="main" class="legal" tabindex="-1"><h1>${escape(title)}</h1>${content}<a href="/#documents">Все документы</a></main>
+</body></html>`;
+}
 
 export function createSiteServer() {
   return createServer(async (req, res) => {
@@ -49,7 +67,8 @@ export function createSiteServer() {
     if (staticHit) {
       const [relPath, contentType, cacheControl] = staticHit;
       try {
-        const body = await readFile(new URL(relPath, root));
+        const file = await readFile(new URL(relPath, root));
+        const body = relPath.startsWith('docs/') ? legalPage(file.toString('utf8')) : file;
         res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': cacheControl });
         res.end(req.method === 'HEAD' ? undefined : body);
       } catch {
