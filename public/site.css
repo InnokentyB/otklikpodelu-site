@@ -20,7 +20,9 @@ header { display: flex; justify-content: space-between; align-items: center; gap
 .site-mark { position: relative; flex: none; width: 1.65rem; height: 1.85rem; border: 2px solid currentColor; border-radius: .22rem; }
 .site-mark::after { content: ""; position: absolute; inset: .35rem auto auto .38rem; width: .87rem; height: .45rem; border: solid var(--signal); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
 header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; }
-header nav a:first-child { font-weight: 400; text-decoration: underline; }
+header nav a { text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+header nav .nav-cta { font-weight: 700; }
 a { color: var(--action); text-underline-offset: 0.2em; }
 :is(a, summary):focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
 h1 { font-size: clamp(2.35rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: 0; }
@@ -73,4 +75,29 @@ footer nav { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
 }
 @media (max-width: 680px) {
   .hero, .steps ol, .entry-paths, .source-guide, .questions { grid-template-columns: 1fr; }
+}
+
+.skip-link { position: absolute; z-index: 1; background: var(--ink); color: white; padding: .65rem 1rem; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+.example details { margin-block: .65rem; }
+.example > details { border-top: 1px solid var(--line); padding-block-start: .65rem; }
+.example summary, .steps summary { cursor: pointer; font-weight: 700; }
+.example details details { border-inline-start: 2px solid var(--action); padding-inline-start: .75rem; }
+.evidence-status { display: inline-block; font-size: .75rem; border-radius: .2rem; padding: .12rem .35rem; margin-inline-start: .25rem; }
+.evidence-status.match { background: #c3e4d7; color: #174b3a; }
+.evidence-status.clarify { background: #ffedc5; color: #664013; }
+.guide-links { margin: 0; padding-inline-start: 1.15rem; line-height: 1.65; }
+.guide-links li + li { margin-block-start: .35rem; }
+.closing { background: var(--ink); color: white; border-radius: .65rem; padding: clamp(1.25rem, 5vw, 3rem); margin-block: 0 2rem; }
+.closing h2 { margin-top: 0; }
+.closing .button { background: var(--example); color: var(--ink); }
+.closing .button:hover { background: white; }
+.closing .button:focus-visible { outline-color: white; }
+.legal { width: min(72ch, calc(100% - 40px)); padding-block: 2.5rem; overflow-wrap: anywhere; }
+.legal h1 { margin-block-end: 1.5rem; }
+@media (min-width: 681px) and (max-width: 960px) {
+  .steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  header { align-items: flex-start; flex-direction: column; }
 }
