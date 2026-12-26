@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Рабочее пространство соискателя: разберите вакансию, соберите подтверждённый опыт, подготовьте документы и ответы к собеседованию.">
+  <meta name="description" content="Сравните требования вакансии со своим опытом. Соберите примеры для резюме и вопросы работодателю в бесплатном чек-листе без регистрации.">
   <title>Отклик по делу — подготовка к поиску работы</title>
   <link rel="canonical" href="https://otklikpodelu.ru/">
   <meta property="og:type" content="website">
@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://otklikpodelu.ru/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
+  <script defer src="/checklist.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К основному содержимому</a>
@@ -24,16 +25,16 @@
       <a href="#hh">Работа с hh.ru</a>
       <a href="/blog/">Карьерные гайды</a>
       <a href="#documents">Документы</a>
-      <a class="nav-cta" href="#example">Разобрать пример</a>
+      <a class="nav-cta" href="#checklist">Чек-лист</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero">
       <div>
         <h1 id="hero">Нашли вакансию? Подготовьте отклик по делу</h1>
-        <p>Посмотрите, какие факты из резюме отвечают на требования вакансии, что стоит уточнить у работодателя и как из этого получается сопроводительное письмо.</p>
-        <a class="button" href="#example">Посмотреть пример</a>
-        <p class="note">В обоих примерах вакансии и кандидаты вымышлены.</p>
+        <p>Выпишите требования из объявления. Для каждого подберите пример из своей работы. Вы увидите, что добавить в резюме и о чём спросить работодателя.</p>
+        <a class="button" href="#checklist">Разобрать свою вакансию</a>
+        <p><a href="#example">Посмотреть пример</a> · Без регистрации</p>
       </div>
       <section class="example" aria-labelledby="example">
         <h2 id="example">От вакансии к отклику</h2>
@@ -75,6 +76,25 @@
         </details>
       </section>
     </section>
+    <section id="checklist" aria-labelledby="check-title">
+      <h2 id="check-title">Что я могу подтвердить опытом?</h2>
+      <p>Выберите до трёх важных требований. Рядом с каждым укажите, что вы делали и какой получили результат. Если примера пока нет, оставьте поле пустым.</p>
+      <p class="note">Например, для «Проводить интервью» подойдёт «Провёл восемь интервью. По итогам команда упростила первый вход в сервис».</p>
+      <p>Текст остаётся в этой вкладке. Скопируйте результат до ухода со страницы. Не указывайте личные данные.</p>
+      <div id="worksheet" hidden>
+        <div id="pairs"></div>
+        <button class="button" type="button" id="build">Собрать чек-лист</button>
+        <p id="warning" role="alert"></p>
+        <div id="result" hidden tabindex="-1" aria-labelledby="result-title" role="region">
+          <h3 id="result-title">Ваш чек-лист</h3>
+          <div id="summary"></div>
+          <button type="button" id="copy-result">Скопировать результат</button>
+          <p id="letter-tip">Выберите один пример для <a href="/blog/soprovoditelnoe-pismo-k-rezyume/">сопроводительного письма</a>. Проверьте, что описали именно свой вклад.</p>
+        </div>
+      </div>
+      <p id="manual">Для каждого требования запишите пример или вопрос «Нужно ли уметь это с первого дня?». Перенесите примеры в резюме, а вопросы оставьте для собеседования.</p>
+      <a href="/checklist.txt" download>Скачать пустой шаблон (.txt)</a>
+    </section>
     <section class="steps" aria-labelledby="workflow">
       <h2 id="workflow">Как проходит разбор на примере вакансии</h2>
       <div class="entry-paths">
@@ -90,10 +110,10 @@
         </div>
       </div>
       <ol>
-        <li><details name="application-steps" open><summary>Сохраните объявление</summary><p>В карточке продуктового аналитика остаются ссылка и три требования: интервью, SQL и A/B-тесты.</p></details></li>
+        <li><details name="application-steps" open><summary>Сохраните объявление</summary><p>Сохраните ссылку у себя. Для вакансии аналитика выпишите три требования: интервью, SQL и A/B-тесты.</p></details></li>
         <li><details name="application-steps"><summary>Сверьте требования</summary><p>Сопоставьте каждое требование с конкретным эпизодом из опыта. Так видно, какие вопросы остаются открытыми.</p></details></li>
         <li><details name="application-steps"><summary>Подготовьте отклик</summary><p>В черновик письма попадает подтверждённый результат интервью. Вопрос об уровне SQL можно задать отдельно.</p></details></li>
-        <li><details name="application-steps"><summary>Подготовьтесь к разговору</summary><p>В карточке остаются письмо и вопросы, к которым можно вернуться перед собеседованием.</p></details></li>
+        <li><details name="application-steps"><summary>Подготовьтесь к разговору</summary><p>Скопируйте чек-лист в свои заметки, чтобы вернуться к вопросам перед собеседованием.</p></details></li>
       </ol>
     </section>
     <section class="source-guide" id="telegram" aria-labelledby="telegram-heading">
@@ -132,7 +152,7 @@
         </details>
         <details>
           <summary>Можно ли разобрать вакансию, которую я нашёл сам?</summary>
-          <p>После открытия кабинета можно будет начать со ссылки на объявление. Если описание опубликовано только в посте Telegram, в карточке можно будет сохранить текст вместе со ссылкой на оригинал.</p>
+          <p>Да. Перенесите требования из объявления в <a href="#checklist">чек-лист</a> и добавьте свои примеры. Загружать резюме не нужно.</p>
         </details>
         <details>
           <summary>Что делать, если опыт совпадает с требованиями лишь частично?</summary>
@@ -148,7 +168,11 @@
         </details>
         <details>
           <summary>Можно ли начать бесплатно?</summary>
-          <p><a href="/blog/">Карьерные гайды</a> и <a href="#example">пример разбора вакансии</a> открываются без регистрации. Доступ к кабинету откроем отдельно.</p>
+          <p><a href="/blog/">Карьерные гайды</a> и <a href="#example">пример разбора вакансии</a> открываются без регистрации. <a href="#checklist">Чек-лист</a> тоже бесплатный.</p>
+        </details>
+        <details id="access">
+          <summary>Как получить ранний доступ?</summary>
+          <p>Кабинет пока закрыт, заявки на ранний доступ не принимаем.</p>
         </details>
         <details>
           <summary>Откуда взяты факты в письме из примера?</summary>

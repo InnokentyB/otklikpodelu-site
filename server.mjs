@@ -8,6 +8,8 @@ const SLUG_RE = /^[a-z0-9-]+$/;
 const STATIC_ROUTES = new Map([
   ['/', ['public/landing.html', 'text/html; charset=utf-8', 'public, max-age=300']],
   ['/favicon.svg', ['public/favicon.svg', 'image/svg+xml', 'public, max-age=3600']],
+  ['/checklist.txt', ['public/checklist.txt', 'text/plain; charset=utf-8', 'public, max-age=300']],
+  ['/checklist.js', ['public/checklist.js', 'text/javascript; charset=utf-8', 'public, max-age=300']],
   ['/site.css', ['public/site.css', 'text/css; charset=utf-8', 'public, max-age=3600']],
   ['/guides.css', ['public/guides.css', 'text/css; charset=utf-8', 'public, max-age=3600']],
   ['/robots.txt', ['public/robots.txt', 'text/plain; charset=utf-8', 'public, max-age=3600']],
@@ -22,14 +24,22 @@ const STATIC_ROUTES = new Map([
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escape = text => text.replace(/[&<>"']/g, character => entities[character]);
 
-function legalPage(source) {
+function legalPage(source, pathname) {
+  const descriptions = {
+    '/terms': 'Как пользоваться карьерными гайдами и чек-листом при подготовке отклика.',
+    '/cookies': 'Использование кеша браузера и файлов cookie на сайте «Отклик по делу».',
+    '/privacy': 'Как обрабатываются данные посетителей и куда направлять обращения оператору.',
+    '/ai-consent': 'Чек-лист работает в браузере. Сайт не передаёт текст требований или примеры опыта моделям ИИ.',
+  };
   const [title, ...paragraphs] = source.trim().split(/\n\s*\n/);
   const content = paragraphs.map(paragraph => '<p>' + escape(paragraph)
     .replaceAll('info@otklikpodelu.ru', '<a href="mailto:info@otklikpodelu.ru">info@otklikpodelu.ru</a>')
     .replaceAll('\n', '<br>') + '</p>').join('\n');
   return `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escape(title)}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head>
+<title>${escape(title)}</title>
+<meta name="description" content="${descriptions[pathname]}">
+<link rel="canonical" href="https://otklikpodelu.ru${pathname}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"></head>
 <body><a class="skip-link" href="#main">К основному содержимому</a>
 <header><a href="/" class="site-brand"><span class="site-mark" aria-hidden="true"></span>Отклик по делу</a></header>
 <main id="main" class="legal" tabindex="-1"><h1>${escape(title)}</h1>${content}<a href="/#documents">Все документы</a></main>
@@ -44,7 +54,7 @@ export function createSiteServer() {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'none'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      "default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     );
 
     if (!['GET', 'HEAD'].includes(req.method || '')) {
@@ -53,6 +63,7 @@ export function createSiteServer() {
     }
 
     if (pathname === '/health') {
+      res.setHeader('X-Robots-Tag', 'noindex');
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ status: 'ok' }));
       return;
@@ -68,7 +79,7 @@ export function createSiteServer() {
       const [relPath, contentType, cacheControl] = staticHit;
       try {
         const file = await readFile(new URL(relPath, root));
-        const body = relPath.startsWith('docs/') ? legalPage(file.toString('utf8')) : file;
+        const body = relPath.startsWith('docs/') ? legalPage(file.toString('utf8'), pathname) : file;
         res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': cacheControl });
         res.end(req.method === 'HEAD' ? undefined : body);
       } catch {

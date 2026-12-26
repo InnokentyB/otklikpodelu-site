@@ -101,3 +101,16 @@ footer nav { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
 @media (max-width: 680px) {
   header { align-items: flex-start; flex-direction: column; }
 }
+
+#checklist { padding-block: 1.6rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+#checklist p { max-width: 68ch; }
+#pairs > div { display: grid; grid-template-columns: 2fr 3fr; gap: .75rem; margin-bottom: 1.25rem; }
+#pairs label { font-weight: 650; min-width: 0; }
+#pairs textarea { width: 100%; display: block; margin-top: .35rem; padding: .65rem; font: 400 1rem/1.5 system-ui; color: var(--ink); border: 1px solid var(--muted); border-radius: .35rem; resize: vertical; }
+button { font: inherit; border: 0; cursor: pointer; }
+button:not(.button) { color: var(--action); text-decoration: underline; background: transparent; padding: .7rem 0; }
+#warning { color: #962116; }
+#result { background: var(--example); border-radius: .65rem; padding: 1rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+#result h3, #result h4 { margin: .4rem 0; }
+#result ul { padding-left: 1.2rem; }
+@media (max-width: 680px) { #pairs > div { grid-template-columns: 1fr; } }
