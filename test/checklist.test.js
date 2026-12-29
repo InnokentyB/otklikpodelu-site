@@ -18,7 +18,9 @@ test('checklist is local, linked from the guides and separate from intake', asyn
   const script = await get('/checklist.js');
   assert.match(script.headers.get('content-type'), /javascript/);
   assert.doesNotMatch(await script.text(), /innerHTML|fetch\(|sendBeacon|localStorage|sessionStorage/);
-  assert.equal((await get('/early-access')).status, 404);
+  const standby = await get('/early-access');
+  assert.equal(standby.status, 200);
+  assert.equal(await standby.text(), home);
   for (const slug of ['', 'rezyume-na-rabotu', 'rezyume-na-angliyskom',
     'soprovoditelnoe-pismo-k-rezyume', 'soprovoditelnoe-pismo-na-angliyskom',
     'parallelnye-proekty-daty-rezyume', 'otklik-pri-nepolnom-sovpadenii-trebovaniy']) {

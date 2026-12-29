@@ -62,6 +62,11 @@ export function createSiteServer() {
       return;
     }
 
+    if (pathname === '/early-access' || pathname === '/early-access/') {
+      res.writeHead(302, { Location: '/#access', 'Cache-Control': 'no-store' }).end();
+      return;
+    }
+
     if (pathname === '/health') {
       res.setHeader('X-Robots-Tag', 'noindex');
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });

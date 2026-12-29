@@ -96,6 +96,13 @@
     quote.after(button);
     enableCopy(button, quote, 'example_copy');
   }
+  // Keep the access status readable without JS and when following a saved link.
+  const access = byId('access');
+  access.open = location.hash === '#access';
+  if (access.open) action('early_access_intent');
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#access') access.open = true;
+  });
   for (const details of document.querySelectorAll('.example details, #access')) {
     let wasOpen = details.open;
     details.addEventListener('toggle', () => {
