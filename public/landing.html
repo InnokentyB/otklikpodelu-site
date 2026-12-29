@@ -12,8 +12,8 @@
   <meta property="og:description" content="Как связать требования вакансии с опытом и подготовить предметный отклик.">
   <meta property="og:url" content="https://otklikpodelu.ru/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/site.css">
-  <script defer src="/checklist.js"></script>
+  <link rel="stylesheet" href="/site.css?v=2">
+  <script type="module" src="/checklist.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К основному содержимому</a>
@@ -78,21 +78,29 @@
     </section>
     <section id="checklist" aria-labelledby="check-title">
       <h2 id="check-title">Что я могу подтвердить опытом?</h2>
-      <p>Выберите до трёх важных требований. Рядом с каждым укажите, что вы делали и какой получили результат. Если примера пока нет, оставьте поле пустым.</p>
-      <p class="note">Например, для «Проводить интервью» подойдёт «Провёл восемь интервью. По итогам команда упростила первый вход в сервис».</p>
-      <p>Текст остаётся в этой вкладке. Скопируйте результат до ухода со страницы. Не указывайте личные данные.</p>
+      <p>Возьмите одну задачу из вакансии. Вы сами отмечаете, насколько знакома работа. Чек-лист разложит ваши примеры и вопросы по разделам.</p>
+      <p class="note">Всё остаётся в этой вкладке. После обновления страницы записи исчезнут. Не указывайте личные данные.</p>
       <div id="worksheet" hidden>
         <div id="pairs"></div>
+        <button type="button" id="add-task">Добавить требование</button>
+        <div class="conditions">
+          <label for="employer-questions">Что хочу уточнить у работодателя</label>
+          <p id="questions-hint" class="note">Условия работы, зарплата, график или ограничения по NDA. Каждый вопрос с новой строки.</p>
+          <textarea id="employer-questions" rows="2" maxlength="1500" autocomplete="off" spellcheck="false" aria-describedby="questions-hint" placeholder="Можно ли работать из Португалии?"></textarea>
+        </div>
         <button class="button" type="button" id="build">Собрать чек-лист</button>
-        <p id="warning" role="alert"></p>
         <div id="result" hidden tabindex="-1" aria-labelledby="result-title" role="region">
           <h3 id="result-title">Ваш чек-лист</h3>
           <div id="summary"></div>
-          <button type="button" id="copy-result">Скопировать результат</button>
-          <p id="letter-tip">Выберите один пример для <a href="/blog/soprovoditelnoe-pismo-k-rezyume/">сопроводительного письма</a>. Проверьте, что описали именно свой вклад.</p>
+          <p>Сохраните результат до ухода со страницы. После перезагрузки он исчезнет.</p>
+          <div class="save-actions">
+            <button type="button" class="button" id="save-result">Скачать мой чек-лист (.txt)</button>
+            <button type="button" id="copy-result">Скопировать результат</button>
+          </div>
+          <p id="letter-tip">Выберите один свой пример для письма. <a href="/blog/soprovoditelnoe-pismo-k-rezyume/" target="_blank" rel="noopener noreferrer">Открыть гайд по письму в новой вкладке</a></p>
         </div>
       </div>
-      <p id="manual">Для каждого требования запишите пример или вопрос «Нужно ли уметь это с первого дня?». Перенесите примеры в резюме, а вопросы оставьте для собеседования.</p>
+      <p id="manual">Скачайте шаблон. Для каждой задачи отметьте, делали ли вы это сами, пробовали что-то похожее или пока не делали. В резюме перенесите свои конкретные результаты. Условия работы и вопросы запишите отдельно.</p>
       <a href="/checklist.txt" download>Скачать пустой шаблон (.txt)</a>
     </section>
     <section class="steps" aria-labelledby="workflow">

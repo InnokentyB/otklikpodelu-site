@@ -104,13 +104,31 @@ footer nav { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
 
 #checklist { padding-block: 1.6rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 #checklist p { max-width: 68ch; }
-#pairs > div { display: grid; grid-template-columns: 2fr 3fr; gap: .75rem; margin-bottom: 1.25rem; }
-#pairs label { font-weight: 650; min-width: 0; }
-#pairs textarea { width: 100%; display: block; margin-top: .35rem; padding: .65rem; font: 400 1rem/1.5 system-ui; color: var(--ink); border: 1px solid var(--muted); border-radius: .35rem; resize: vertical; }
+#worksheet { max-width: 48rem; }
+#pairs > div { background: #f5faf9; border: 1px solid var(--line); border-radius: .65rem; padding: 1rem; margin-top: 1rem; }
+#worksheet label, #worksheet legend { font-weight: 650; }
+#worksheet textarea { width: 100%; box-sizing: border-box; display: block; margin-top: .35rem; padding: .65rem; font: 400 1rem/1.5 system-ui; color: var(--ink); border: 1px solid var(--muted); border-radius: .35rem; resize: vertical; }
+#pairs fieldset { display: flex; flex-wrap: wrap; gap: .45rem; border: none; padding: 0; min-width: 0; margin: 1rem 0; }
+#pairs legend { padding: 0; margin-bottom: .4rem; }
+#pairs fieldset label { display: flex; align-items: center; padding: .65rem .8rem; gap: .5rem; border: 1px solid var(--line); border-radius: .4rem; cursor: pointer; background: white; font-weight: 500; }
+#pairs input { margin: 0; accent-color: var(--action); width: 1.05rem; height: 1.05rem; }
+#pairs label:has(:checked) { background: var(--example); border-color: var(--action); }
+.conditions { margin: 1.25rem 0; }
+.conditions p { margin: .25rem 0; }
 button { font: inherit; border: 0; cursor: pointer; }
 button:not(.button) { color: var(--action); text-decoration: underline; background: transparent; padding: .7rem 0; }
-#warning { color: #962116; }
-#result { background: var(--example); border-radius: .65rem; padding: 1rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+#worksheet :is(button, textarea):focus-visible, #pairs label:has(:focus-visible) { outline: 3px solid var(--action); outline-offset: 3px; }
+#worksheet [aria-invalid] { outline: 2px solid #962116; outline-offset: 2px; }
+#warning { color: #962116; margin: .6rem 0; font-weight: 600; }
+#result { background: var(--example); border-radius: .65rem; padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; scroll-margin-top: 1rem; }
 #result h3, #result h4 { margin: .4rem 0; }
-#result ul { padding-left: 1.2rem; }
-@media (max-width: 680px) { #pairs > div { grid-template-columns: 1fr; } }
+#result ul { padding-left: 1.2rem; white-space: pre-wrap; }
+#result li + li { margin-top: .5rem; }
+.save-actions { display: flex; gap: .4rem 1rem; align-items: center; flex-wrap: wrap; }
+@media (max-width: 620px) {
+  #pairs fieldset { flex-direction: column; }
+  #pairs > div { padding: .8rem; }
+  #worksheet .button { width: 100%; }
+}
+
+#summary .requirement { display: block; font-size: .9rem; color: var(--muted); }
